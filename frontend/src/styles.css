@@ -180,3 +180,9 @@ a {
     width: 100%;
     overflow-x: auto;
 }
+
+/* Style the disabled submit button */
+.session-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

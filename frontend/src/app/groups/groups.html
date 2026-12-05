@@ -16,6 +16,7 @@
       <th>Time</th>
       <th>Location</th>
       <th>Organizer</th>
+      <th>Actions</th>
     </tr>
 
     <!-- Repeat a row for each saved session -->
@@ -27,6 +28,16 @@
         <td>{{ session.time }}</td>
         <td>{{ session.location }}</td>
         <td>{{ session.organizer }}</td>
+
+        <!-- Edit and delete the selected study session -->
+        <td>
+          <a [routerLink]="['/edit', session._id]"
+            class="home-button">Edit</a>
+
+          <button (click)="deleteSession(session._id)"
+                  class="home-button">Delete</button>
+        </td>
+
       </tr>
     }
 
