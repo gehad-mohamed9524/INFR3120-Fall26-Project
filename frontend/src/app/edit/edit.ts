@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { RouterLink, Router, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { StudySession } from '../services/study-session';
@@ -24,11 +25,12 @@ export class Edit implements OnInit {
     organizer: ''
   };
 
-  // Inject the service, router and activated route
+  // Inject the service, router, activated route and change detector
   constructor(
     private studySessionService: StudySession,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private cdr: ChangeDetectorRef
   ) {}
 
   // Retrieve the selected study session when the page loads
@@ -38,6 +40,9 @@ export class Edit implements OnInit {
     this.studySessionService.getSession(this.id).subscribe({
       next: (data) => {
         this.session = data;
+
+        // Refresh the form after receiving the session data
+        this.cdr.markForCheck();
       },
       error: (error) => {
         console.log('Error retrieving study session:', error);
