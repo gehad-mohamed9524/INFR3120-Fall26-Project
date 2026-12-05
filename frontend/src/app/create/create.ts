@@ -1,9 +1,12 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-create',
-  styleUrl: './create.css',
+  imports: [RouterLink],
   templateUrl: './create.html',
+  styleUrl: './create.css'
 })
-export class Create {}
+export class Create {
+
+}

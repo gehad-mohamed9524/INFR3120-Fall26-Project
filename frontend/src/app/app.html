@@ -1,2 +1,24 @@
-<!-- Display the selected page based on the route -->
-<router-outlet></router-outlet>
+<!-- Main navigation bar -->
+<nav class="navbar">
+
+  <!-- Website name -->
+  <a routerLink="/" class="nav-brand">StudyCircle</a>
+
+  <!-- Navigation links -->
+  <div class="nav-links">
+    <a routerLink="/">Home</a>
+    <a routerLink="/groups">Study Groups</a>
+    <a routerLink="/create">Create Session</a>
+  </div>
+
+</nav>
+
+<!-- Main page content -->
+<main class="page-content">
+    <router-outlet></router-outlet>
+</main>
+
+<!-- Website footer -->
+<footer class="footer">
+  <p>&copy; 2026 StudyCircle | INFR3120U</p>
+</footer>

@@ -1,1 +1,45 @@
-<p>create works!</p>
+
+<!-- Page title -->
+<h1>Create a Study Session</h1>
+
+<!-- Study Session Creation Form -->
+<form class="session-form">
+
+  <!-- Course name or course code -->
+  <label for="course">Course:</label>
+  <input type="text" id="course" name="course"
+         placeholder="e.g. INFR3120U" required>
+
+  <!-- Topic that students will study during the session -->
+  <label for="topic">Study Topic:</label>
+  <input type="text" id="topic" name="topic"
+         placeholder="e.g. Express.js Review" required>
+
+  <!-- Date when the study session will take place -->
+  <label for="date">Date:</label>
+  <input type="date" id="date" name="date" required>
+
+  <!-- Time when the study session will begin -->
+  <label for="time">Time:</label>
+  <input type="time" id="time" name="time" required>
+
+  <!-- Location where students will meet -->
+  <label for="location">Location:</label>
+  <input type="text" id="location" name="location"
+         placeholder="e.g. Library Room 201" required>
+
+  <!-- Name of the student organizing the session -->
+  <label for="organizer">Organizer:</label>
+  <input type="text" id="organizer" name="organizer"
+         placeholder="Your name" required>
+
+  <!-- Create study session button -->
+  <button type="button" class="home-button">
+    Create Study Session
+  </button>
+
+</form>
+
+<!-- Navigation links -->
+<a routerLink="/" class="home-button">Back to Home</a>
+<a routerLink="/groups" class="home-button">View Study Groups</a>

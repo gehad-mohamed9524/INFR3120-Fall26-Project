@@ -1,1 +1,40 @@
-<p>edit works!</p>
+
+<!-- Page title -->
+<h1>Edit Study Session</h1>
+
+<!-- Study Session Edit Form -->
+<form class="session-form">
+
+  <!-- Course name or course code -->
+  <label for="course">Course:</label>
+  <input type="text" id="course" name="course" required>
+
+  <!-- Study topic -->
+  <label for="topic">Study Topic:</label>
+  <input type="text" id="topic" name="topic" required>
+
+  <!-- Session date -->
+  <label for="date">Date:</label>
+  <input type="date" id="date" name="date" required>
+
+  <!-- Session time -->
+  <label for="time">Time:</label>
+  <input type="time" id="time" name="time" required>
+
+  <!-- Session location -->
+  <label for="location">Location:</label>
+  <input type="text" id="location" name="location" required>
+
+  <!-- Session organizer -->
+  <label for="organizer">Organizer:</label>
+  <input type="text" id="organizer" name="organizer" required>
+
+  <!-- Update study session button -->
+  <button type="button" class="home-button">
+    Update Study Session
+  </button>
+
+</form>
+
+<!-- Return to the Study Groups page -->
+<a routerLink="/groups" class="home-button">Back to Study Groups</a>

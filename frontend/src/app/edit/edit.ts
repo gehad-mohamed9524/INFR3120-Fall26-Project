@@ -1,9 +1,12 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-edit',
-  styleUrl: './edit.css',
+  imports: [RouterLink],
   templateUrl: './edit.html',
+  styleUrl: './edit.css'
 })
-export class Edit {}
+export class Edit {
+
+}

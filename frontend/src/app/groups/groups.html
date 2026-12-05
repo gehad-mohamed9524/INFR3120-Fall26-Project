@@ -1,1 +1,39 @@
-<p>groups works!</p>
+
+<!-- Page title -->
+<h1>Study Groups</h1>
+
+<!-- Display a message if there are no sessions -->
+@if (sessions.length === 0) {
+  <p>No study sessions available yet.</p>
+} @else {
+<!-- Allow the table to scroll on smaller screens -->
+<div class="table-container">
+  <table class="session-table">
+    <tr>
+      <th>Course</th>
+      <th>Topic</th>
+      <th>Date</th>
+      <th>Time</th>
+      <th>Location</th>
+      <th>Organizer</th>
+    </tr>
+
+    <!-- Repeat a row for each saved session -->
+    @for (session of sessions; track $index) {
+      <tr>
+        <td>{{ session.course }}</td>
+        <td>{{ session.topic }}</td>
+        <td>{{ session.date }}</td>
+        <td>{{ session.time }}</td>
+        <td>{{ session.location }}</td>
+        <td>{{ session.organizer }}</td>
+      </tr>
+    }
+
+  </table>
+</div>
+}
+
+<!-- Navigation links -->
+<a routerLink="/" class="home-button">Back to Home</a>
+<a routerLink="/create" class="home-button">Create a Study Session</a>
