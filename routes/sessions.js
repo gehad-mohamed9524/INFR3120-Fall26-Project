@@ -2,6 +2,7 @@
 const express = require('express');
 const router = express.Router();
 const StudySession = require('../models/StudySession');
+const requireAuth = require('../middleware/auth');
 
 /* Retrieve all study sessions */
 router.get('/', async function(req, res) {
@@ -47,7 +48,7 @@ router.get('/:id', async function(req, res) {
 
 /* Create Operation */
 
-router.post('/', async function(req, res) {
+router.post('/', requireAuth, async function(req, res) {
     try {
         // Retrieve the information submitted through Angular
         const { course, topic, date, time, location, organizer } = req.body;
@@ -83,7 +84,7 @@ router.post('/', async function(req, res) {
 
 /* Update Operation */
 
-router.put('/:id', async function(req, res) {
+router.put('/:id', requireAuth, async function(req, res) {
     try {
         // Retrieve the updated study session information
         const { course, topic, date, time, location, organizer } = req.body;
@@ -138,7 +139,7 @@ router.put('/:id', async function(req, res) {
 
 /* Delete Operation */
 
-router.delete('/:id', async function(req, res) {
+router.delete('/:id', requireAuth, async function(req, res) {
     try {
         // Find and delete the study session using its ID
         const deletedSession = await StudySession.findByIdAndDelete(

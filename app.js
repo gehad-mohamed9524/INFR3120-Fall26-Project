@@ -5,6 +5,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 const cors = require('cors');
 const sessionsRouter = require('./routes/sessions');
+const authRouter = require('./routes/auth');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -13,6 +14,10 @@ var app = express();
 
 /* Load environment variables from the .env file */
 require('dotenv').config();
+// Prevent startup without an authentication secret
+if (!process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET is not configured.');
+}
 
 /* Import Mongoose to connect to MongoDB */
 const mongoose = require('mongoose');
@@ -43,6 +48,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api/sessions', sessionsRouter);
+app.use('/api/auth', authRouter);
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 
