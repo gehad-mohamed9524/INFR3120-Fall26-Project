@@ -39,9 +39,12 @@ app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
 app.use(logger('dev'));
-// Allow Angular to communicate with the backend API
+// Allow local and deployed Angular applications
 app.use(cors({
-    origin: 'http://localhost:4200'
+    origin: [
+        'http://localhost:4200',
+        process.env.FRONTEND_URL
+    ].filter(Boolean)
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
