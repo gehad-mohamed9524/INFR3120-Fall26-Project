@@ -1,0 +1,51 @@
+
+/* Study session form */
+.session-form {
+  max-width: 600px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Form labels */
+.session-form label {
+  font-weight: bold;
+}
+
+/* Form input fields */
+.session-form input {
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #111827;
+  -webkit-text-fill-color: #111827;
+  caret-color: #111827;
+  color-scheme: light;
+  font-size: 16px;
+}
+
+/* Placeholder text */
+.session-form input::placeholder {
+  color: #6b7280;
+}
+
+/* Selected input */
+.session-form input:focus {
+  outline: 2px solid #2563eb;
+}
+
+/* Disabled submit button */
+.session-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Enabled submit button */
+.session-form button:not(:disabled) {
+  opacity: 1;
+  cursor: pointer;
+}

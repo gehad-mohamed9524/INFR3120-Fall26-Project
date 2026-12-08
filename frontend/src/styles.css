@@ -1,0 +1,188 @@
+/* Remove extra spacing around the website */
+body {
+    margin: 0;
+    padding: 0;
+    font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+a {
+  color: #00B7FF;
+}
+
+/* Make the home page links look like buttons */
+.home-button {
+  display: inline-block;
+  background-color: #005793;
+  color: white;
+  padding: 12px 20px;
+  margin: 10px 10px 0 0;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+/* Change the button colour when the mouse is over it */
+.home-button:hover {
+  background-color: #004574;
+}
+
+/* Centre the home page */
+.home-page {
+  margin: 0;
+  padding: 40px 20px;
+  background-color: white;
+  text-align: center;
+}
+
+/* Style the welcome message box */
+.home-welcome {
+  max-width: 1000px;
+  margin: 25px auto;
+  padding: 35px 25px;
+  background-color: #eef5fa;
+  border-top: 5px solid #f28c28;
+  border-bottom: 5px solid #f28c28;
+  border-radius: 12px;
+}
+
+/* Match the heading to our logo colors */
+.home-welcome h1 {
+  color: #005793;
+  font-size: 32px;
+}
+
+/* Make the welcome message easier to read */
+.home-welcome p {
+  font-size: 20px;
+  line-height: 1.7;
+  color: #333333;
+}
+
+/* Style the larger home page buttons */
+.home-welcome .home-button {
+  margin: 12px 6px;
+  padding: 16px 28px;
+  font-size: 18px;
+}
+
+
+/* ==================================
+   Create Study Session Form Styling
+   ================================== */
+
+/* Main form container */
+.session-form {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 35px;
+  background-color: #fffaf5;
+  border: 1px solid #fed7aa;
+  border-top: 5px solid #f97316;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Form field labels */
+.session-form label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333333;
+  font-size: 15px;
+}
+
+/* Form input boxes */
+.session-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  background-color: white;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Orange highlight when an input is selected */
+.session-form input:focus {
+  outline: none;
+  border-color: #f97316;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+/* Orange submit button */
+.session-form button {
+  display: block;
+  width: 100%;
+  margin-top: 28px;
+  padding: 14px;
+  background-color: #f97316;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+/* Darker orange when hovering */
+.session-form button:hover {
+  background-color: #ea580c;
+  transform: translateY(-2px);
+}
+
+/* Button keyboard focus */
+.session-form button:focus-visible {
+  outline: 3px solid #fdba74;
+  outline-offset: 3px;
+}
+
+/* Adjust the layout for mobile screens */
+@media (max-width: 600px) {
+    .session-form {
+        margin: 20px 12px;
+        padding: 22px;
+    }
+
+    .home-page {
+        padding: 20px 0;
+    }
+
+    .home-welcome {
+        padding: 20px 15px;
+    }
+
+    .home-welcome h1 {
+        font-size: 26px;
+    }
+
+    .home-welcome p {
+        font-size: 16px;
+    }
+}
+
+/* Add borders and spacing to the sessions table */
+.session-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.session-table th,
+.session-table td {
+    border: 1px solid #cccccc;
+    padding: 8px;
+    text-align: left;
+}
+
+/* Allow horizontal scrolling for the study groups table */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Style the disabled submit button */
+.session-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

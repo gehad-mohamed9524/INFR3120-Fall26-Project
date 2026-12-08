@@ -1,0 +1,47 @@
+<!-- Page title -->
+<h1>Edit Study Session</h1>
+
+<!-- Study Session Edit Form -->
+<form class="session-form" #sessionForm="ngForm"
+      (ngSubmit)="updateSession()">
+
+  <!-- Course name or course code -->
+  <label for="course">Course:</label>
+  <input type="text" id="course" name="course"
+         [(ngModel)]="session.course" required>
+
+  <!-- Study topic -->
+  <label for="topic">Study Topic:</label>
+  <input type="text" id="topic" name="topic"
+         [(ngModel)]="session.topic" required>
+
+  <!-- Session date -->
+  <label for="date">Date:</label>
+  <input type="date" id="date" name="date"
+         [(ngModel)]="session.date" required>
+
+  <!-- Session time -->
+  <label for="time">Time:</label>
+  <input type="time" id="time" name="time"
+         [(ngModel)]="session.time" required>
+
+  <!-- Session location -->
+  <label for="location">Location:</label>
+  <input type="text" id="location" name="location"
+         [(ngModel)]="session.location" required>
+
+  <!-- Session organizer -->
+  <label for="organizer">Organizer:</label>
+  <input type="text" id="organizer" name="organizer"
+         [(ngModel)]="session.organizer" required>
+
+  <!-- Update study session button -->
+  <button type="submit" class="home-button"
+          [disabled]="sessionForm.invalid">
+    Update Study Session
+  </button>
+
+</form>
+
+<!-- Return to the Study Groups page -->
+<a routerLink="/groups" class="home-button">Back to Study Groups</a>

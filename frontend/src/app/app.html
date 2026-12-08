@@ -1,0 +1,36 @@
+
+<!-- Main navigation bar -->
+<nav class="navbar">
+
+  <a routerLink="/" class="nav-brand">StudyCircle</a>
+
+  <div class="nav-links">
+
+    <a routerLink="/">Home</a>
+    <a routerLink="/groups">Study Groups</a>
+
+    <!-- Display navigation based on authentication -->
+    @if (auth.isLoggedIn()) {
+
+      <a routerLink="/create">Create Session</a>
+      <a routerLink="/" (click)="logout()">Logout</a>
+
+    } @else {
+
+      <a routerLink="/login">Login</a>
+
+    }
+
+  </div>
+
+</nav>
+
+<!-- Main page content -->
+<main class="page-content">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Website footer -->
+<footer class="footer">
+  <p>&copy; 2026 StudyCircle | INFR3120U</p>
+</footer>

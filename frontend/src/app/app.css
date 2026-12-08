@@ -1,0 +1,78 @@
+/* Main navigation bar */
+.navbar {
+  background-color: #005793;
+  padding: 18px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 4px solid #f68b28;
+}
+
+/* Website name */
+.nav-brand {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Navigation links */
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 16px;
+}
+
+/* Navigation hover effect */
+.nav-links a:hover {
+  color: #f68b28;
+}
+
+
+/* Website footer */
+.footer {
+  background-color: #005793;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  border-top: 4px solid #f68b28;
+}
+/* Keep the footer at the bottom of the page */
+:host {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Footer text */
+.footer p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Add spacing and fill the available page space */
+.page-content {
+    padding: 30px 50px;
+    flex: 1;
+}
+
+/* Adjust the layout for mobile screens */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .nav-links {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .page-content {
+        padding: 20px 15px;
+    }
+}
