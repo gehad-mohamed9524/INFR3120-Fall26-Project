@@ -4,7 +4,10 @@ import { HttpClient } from '@angular/common/http';
 import { tap } from 'rxjs';
 
 // Backend API address
-export const API_URL = 'http://localhost:3000/api';
+export const API_URL =
+  ['localhost', '127.0.0.1'].includes(window.location.hostname)
+    ? 'http://localhost:3000/api'
+    : 'https://studycircle-api-irxp.onrender.com/api';
 
 @Injectable({
   providedIn: 'root'

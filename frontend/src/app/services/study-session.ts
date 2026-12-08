@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-
+import { API_URL } from './auth';
 @Injectable({
   providedIn: 'root'
 })
 export class StudySession {
 
   // Backend API address
-  private apiUrl = 'http://localhost:3000/api/sessions';
+  private apiUrl = `${API_URL}/sessions`;
 
   // Inject HttpClient to communicate with the backend
   constructor(private http: HttpClient) {}
