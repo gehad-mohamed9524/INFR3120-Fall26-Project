@@ -1,0 +1,44 @@
+
+<!-- Page title -->
+<h1>Register</h1>
+
+<!-- User registration form -->
+<form class="session-form" #registerForm="ngForm"
+      (ngSubmit)="register()">
+
+  <label for="name">Full Name:</label>
+  <input type="text" id="name" name="name"
+         [(ngModel)]="user.name"
+         autocomplete="name" required>
+
+  <label for="email">Email:</label>
+  <input type="email" id="email" name="email"
+         [(ngModel)]="user.email"
+         autocomplete="email" required email>
+
+  <label for="password">Password:</label>
+  <input type="password" id="password" name="password"
+         [(ngModel)]="user.password"
+         autocomplete="new-password"
+         minlength="8" required>
+
+  <!-- Display registration errors -->
+  @if (errorMessage()) {
+    <p class="error-message">{{ errorMessage() }}</p>
+  }
+
+  <!-- Registration button -->
+  <button type="submit" class="home-button"
+          [disabled]="registerForm.invalid">
+    Register
+  </button>
+
+  <!-- Login link -->
+  <p>Already have an account?</p>
+
+  <a routerLink="/login" class="home-button">
+    Login
+  </a>
+
+</form>
+

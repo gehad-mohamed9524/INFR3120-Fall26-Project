@@ -1,21 +1,33 @@
+
 <!-- Main navigation bar -->
 <nav class="navbar">
 
-  <!-- Website name -->
   <a routerLink="/" class="nav-brand">StudyCircle</a>
 
-  <!-- Navigation links -->
   <div class="nav-links">
+
     <a routerLink="/">Home</a>
     <a routerLink="/groups">Study Groups</a>
-    <a routerLink="/create">Create Session</a>
+
+    <!-- Display navigation based on authentication -->
+    @if (auth.isLoggedIn()) {
+
+      <a routerLink="/create">Create Session</a>
+      <a routerLink="/" (click)="logout()">Logout</a>
+
+    } @else {
+
+      <a routerLink="/login">Login</a>
+
+    }
+
   </div>
 
 </nav>
 
 <!-- Main page content -->
 <main class="page-content">
-    <router-outlet></router-outlet>
+  <router-outlet></router-outlet>
 </main>
 
 <!-- Website footer -->
