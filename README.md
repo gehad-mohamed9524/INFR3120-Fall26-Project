@@ -99,6 +99,23 @@ To run locally:
   using Render.
 - Configured MongoDB Atlas network access.
 
+### Gehad Mohamed - Part 2 Contributions
+
+- Created the project planner to organize tasks and track progress.
+- Set up the Angular frontend project.
+- Migrated existing EJS pages into Angular components.
+- Configured Angular routing and page navigation.
+- Maintained the original StudyCircle design.
+- Developed the home, create, study groups, and edit components.
+- Created the Angular service to communicate with the REST API.
+- Implemented frontend CRUD functionality.
+- Implemented two-way data binding and form validation.
+- Designed a responsive interface for desktop and mobile devices.
+- Tested frontend and backend integration.
+- Troubleshot application errors and functionality issues.
+- Contributed to project documentation.
+
+
 ### Cloud Architecture
 
 Angular Frontend (Render Static Site)
@@ -171,6 +188,14 @@ be committed to the repository.
 - Template-Driven Forms:
   https://angular.dev/guide/forms/template-driven-forms
 
+- ActivatedRoute: https://angular.dev/api/router/ActivatedRoute
+  
+- ChangeDetectorRef: https://angular.dev/api/core/ChangeDetectorRef
+  
+- Angular Control Flow: https://angular.dev/guide/templates/control-flow
+  
+- Angular Two-Way Binding: https://angular.dev/guide/templates/two-way-binding
+
 #### Backend and Cloud Resources
 
 - Express.js:
@@ -196,6 +221,7 @@ be committed to the repository.
 - Learning Partner - How to Use Angular Interceptor
   for JWT Token-Based Authentication:
   https://www.youtube.com/watch?v=o2J_p6mvHHQ
+- CSS Media Queries: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries
 
 #### Development Assistance
 
