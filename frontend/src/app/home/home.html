@@ -24,7 +24,15 @@
     </p>
 
     <!-- Links to create and browse study sessions -->
-    <a routerLink="/create" class="home-button">Create a Study Session</a>
+    @if (auth.isLoggedIn()) {
+  <a routerLink="/create" class="home-button">
+    Create a Study Session
+  </a>
+} @else {
+  <a routerLink="/login" class="home-button">
+    Login to Create a Study Session
+  </a>
+}
     <a routerLink="/groups" class="home-button">View Study Groups</a>
   </main>
 

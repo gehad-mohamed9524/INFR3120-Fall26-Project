@@ -2,13 +2,13 @@
 <!-- Page title -->
 <h1>Study Groups</h1>
 
-<!-- Display a message if there are no sessions -->
 @if (sessions.length === 0) {
   <p>No study sessions available yet.</p>
 } @else {
-<!-- Allow the table to scroll on smaller screens -->
+
 <div class="table-container">
   <table class="session-table">
+
     <tr>
       <th>Course</th>
       <th>Topic</th>
@@ -16,11 +16,14 @@
       <th>Time</th>
       <th>Location</th>
       <th>Organizer</th>
-      <th>Actions</th>
+
+      @if (auth.isLoggedIn()) {
+        <th>Actions</th>
+      }
     </tr>
 
     <!-- Repeat a row for each saved session -->
-    @for (session of sessions; track $index) {
+    @for (session of sessions; track session._id) {
       <tr>
         <td>{{ session.course }}</td>
         <td>{{ session.topic }}</td>
@@ -29,14 +32,16 @@
         <td>{{ session.location }}</td>
         <td>{{ session.organizer }}</td>
 
-        <!-- Edit and delete the selected study session -->
-        <td>
-          <a [routerLink]="['/edit', session._id]"
-            class="home-button">Edit</a>
+        <!-- Only authenticated users can edit or delete -->
+        @if (auth.isLoggedIn()) {
+          <td>
+            <a [routerLink]="['/edit', session._id]"
+               class="home-button">Edit</a>
 
-          <button (click)="deleteSession(session._id)"
-                  class="home-button">Delete</button>
-        </td>
+            <button (click)="deleteSession(session._id)"
+                    class="home-button">Delete</button>
+          </td>
+        }
 
       </tr>
     }
@@ -47,4 +52,13 @@
 
 <!-- Navigation links -->
 <a routerLink="/" class="home-button">Back to Home</a>
-<a routerLink="/create" class="home-button">Create a Study Session</a>
+
+@if (auth.isLoggedIn()) {
+  <a routerLink="/create" class="home-button">
+    Create a Study Session
+  </a>
+} @else {
+  <a routerLink="/login" class="home-button">
+    Login to Create a Session
+  </a>
+}

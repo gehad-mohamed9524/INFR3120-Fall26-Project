@@ -2,6 +2,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { StudySession } from '../services/study-session';
+import { Auth } from '../services/auth';
 
 @Component({
   selector: 'app-groups',
@@ -14,10 +15,10 @@ export class Groups implements OnInit {
   // Array to store study sessions from the backend
   sessions: any[] = [];
 
-  // Inject the study session service and change detector
   constructor(
     private studySessionService: StudySession,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    public auth: Auth
   ) {}
 
   // Retrieve study sessions when the page loads
@@ -25,8 +26,6 @@ export class Groups implements OnInit {
     this.studySessionService.getSessions().subscribe({
       next: (data) => {
         this.sessions = data;
-
-        // Notify Angular to refresh the displayed sessions
         this.cdr.markForCheck();
       },
       error: (error) => {
@@ -37,6 +36,15 @@ export class Groups implements OnInit {
 
   // Delete the selected study session
   deleteSession(id: string) {
+
+    if (!this.auth.isLoggedIn()) {
+      return;
+    }
+
+    if (!confirm('Are you sure you want to delete this session?')) {
+      return;
+    }
+
     this.studySessionService.deleteSession(id).subscribe({
       next: () => {
         this.ngOnInit();
